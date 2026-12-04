@@ -4,6 +4,7 @@ import { InnerPageHero } from "@/components/pages/inner-page-hero";
 import { ProductGrid } from "@/components/pages/product-grid";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { companyName } from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
 const title = "Products";
@@ -28,7 +29,7 @@ export default function ProductsPage() {
       <BreadcrumbJsonLd current={title} path={path} />
       <SiteHeader />
       <main id="main-content">
-        <InnerPageHero eyebrow="Evergreen Malaysia Limited" title={title} image={image} imageAlt={imageAlt} />
+        <InnerPageHero eyebrow={companyName} title={title} image={image} mobileImage="/images/pages/product-hero-mobile.webp" imageAlt={imageAlt} />
         <section aria-labelledby="categories-heading" className="bg-white py-16 sm:py-20">
           <div className="site-container">
             <h2 id="categories-heading" className="section-title mb-8">Product categories</h2>

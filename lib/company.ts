@@ -1,5 +1,5 @@
 export const siteOrigin = "https://evergreenmalaysia.com";
-export const companyName = "Evergreen Lighting Malaysia";
+export const companyName = "Evergreen Malaysia";
 export const companyEmail = "evergreenlk@gmail.com";
 
 export const companyBrief =
@@ -45,7 +45,7 @@ export const aboutSections = [
   },
   {
     id: "board-of-directors",
-    title: "Board of Directors & Messages",
+    title: "A Message from the Board of Directors",
     copy: "Delivering exceptional service and solutions to our customers with a focus on efficiency, reliability, and collaboration. Striving to ensure that everyone is heard and valued in our mission.",
   },
 ] as const;

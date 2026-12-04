@@ -1,9 +1,10 @@
+import { Quote } from "lucide-react";
 import Image from "next/image";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { InnerPageHero } from "@/components/pages/inner-page-hero";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { aboutSections } from "@/lib/company";
+import { aboutSections, companyName } from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
 const title = "About";
@@ -29,7 +30,7 @@ export default function AboutPage() {
       <BreadcrumbJsonLd current={title} path={path} />
       <SiteHeader />
       <main id="main-content">
-        <InnerPageHero eyebrow="Evergreen Malaysia Limited" title="About Evergreen" image={image} imageAlt={imageAlt} />
+        <InnerPageHero eyebrow={companyName} title="About Evergreen" image={image} mobileImage="/images/pages/about-hero-mobile.webp" imageAlt={imageAlt} />
 
         <div className="site-container space-y-12 py-16 sm:py-20 lg:space-y-16">
           <section id={vision.id} aria-labelledby="vision-heading" className="trade-anchor grid items-center gap-8 bg-evergreen-800 p-6 text-white sm:p-10 lg:grid-cols-[0.68fr_1.32fr] lg:gap-14">
@@ -88,8 +89,13 @@ export default function AboutPage() {
 
         <section id={board.id} aria-labelledby="board-heading" className="trade-anchor bg-white py-16 sm:py-20 lg:py-24">
           <div className="site-container">
-            <h2 id="board-heading" className="section-title max-w-none">{board.title}</h2>
-            <p className="body-copy mt-6 max-w-3xl">{board.copy}</p>
+            <h2 id="board-heading" className="section-title max-w-[25ch]">{board.title}</h2>
+            <blockquote className="mt-8 border-l-4 border-evergreen-600 bg-evergreen-900 p-6 text-white sm:p-10 lg:p-12">
+              <Quote aria-hidden="true" className="mb-4 size-8 text-evergreen-500 sm:size-10" strokeWidth={1.5} />
+              <p className="max-w-[45ch] text-[clamp(1.25rem,2.8vw,2rem)] leading-[1.55] font-medium tracking-[-0.025em] text-balance">
+                {board.copy}
+              </p>
+            </blockquote>
           </div>
         </section>
       </main>

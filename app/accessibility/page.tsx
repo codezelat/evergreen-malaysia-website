@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Accessibility",
   description:
-    "Evergreen Lighting Malaysia's commitment to an inclusive and accessible website experience.",
+    "Evergreen Malaysia's commitment to an inclusive and accessible website experience.",
   path: "/accessibility",
   image: "/images/pages/industry-designers.webp",
   imageAlt: "Evergreen Lighting installation in a modern interior",
@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Evergreen Lighting Malaysia wants this website to be usable by the
+          Evergreen Malaysia wants this website to be usable by the
           widest practical audience, including people who use keyboards,
           screen readers, magnification, voice input, or reduced-motion
           settings.

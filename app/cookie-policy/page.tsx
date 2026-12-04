@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Cookie Policy",
   description:
-    "Evergreen Lighting Malaysia’s current cookie and website storage practices.",
+    "Evergreen Malaysia’s current cookie and website storage practices.",
   path: "/cookie-policy",
   image: "/images/pages/industry-designers.webp",
   imageAlt: "Evergreen Lighting installation in a modern interior",

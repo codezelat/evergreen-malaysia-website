@@ -1,4 +1,4 @@
-# Evergreen Lighting Malaysia repository guide
+# Evergreen Malaysia repository guide
 
 This file is the operating contract for coding agents working in this
 repository. Keep it concise, current, and aligned with the real application.
@@ -14,7 +14,7 @@ repository. Keep it concise, current, and aligned with the real application.
 
 ## Product contract
 
-- This is the public Evergreen Lighting Malaysia website.
+- This is the public Evergreen Malaysia website.
 - The canonical production origin is `https://evergreenmalaysia.com`.
 - Preserve the established minimal, elegant Evergreen visual language:
   deep greens, restrained typography, generous spacing, local photography,

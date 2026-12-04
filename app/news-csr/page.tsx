@@ -12,7 +12,7 @@ import { newsArticles } from "@/lib/news";
 export const metadata = createPageMetadata({
   title: "News & CSR",
   description:
-    "Lighting insights, design developments, sustainability thinking, and community-focused updates from Evergreen Lighting Malaysia.",
+    "Lighting insights, design developments, sustainability thinking, and community-focused updates from Evergreen Malaysia.",
   path: "/news-csr",
   image: "/images/pages/news-hero.webp",
   imageAlt: "A lighting specialist working with connected lighting controls",
@@ -31,7 +31,7 @@ export default function NewsPage() {
       <main id="main-content">
         <InnerPageHero
           eyebrow="News & CSR"
-          title="News & CSR from Evergreen Lighting Malaysia"
+          title="News & CSR from Evergreen Malaysia"
           image="/images/pages/news-hero.webp"
           imageAlt="Lighting specialist working with connected controls"
         />

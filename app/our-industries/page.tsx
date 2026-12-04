@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Our Industries",
   description:
-    "Residential, industrial, commercial, and designer lighting solutions from Evergreen Lighting Malaysia.",
+    "Residential, industrial, commercial, and designer lighting solutions from Evergreen Malaysia.",
   path: "/our-industries",
   image: "/images/pages/industry-designers.webp",
   imageAlt: "Sculptural lighting in a modern design-led interior",

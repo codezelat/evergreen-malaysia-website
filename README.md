@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./public/images/home/evergreen-malaysia-logo-dark.png" alt="Evergreen Lighting Malaysia" width="260" />
+  <img src="./public/images/home/evergreen-malaysia-logo-dark.png" alt="Evergreen Malaysia" width="260" />
 </p>
 
-<h1 align="center">Evergreen Lighting Malaysia</h1>
+<h1 align="center">Evergreen Malaysia</h1>
 
 <p align="center">
   The public website for Evergreen’s export and trade liaison business in China and Hong Kong.
@@ -19,10 +19,10 @@
 
 ## ✨ Preview
 
-![Evergreen Lighting Malaysia desktop homepage](./docs/screenshots/home-desktop.webp)
+![Evergreen Malaysia desktop homepage](./docs/screenshots/home-desktop.webp)
 
 <p align="center">
-  <img src="./docs/screenshots/home-mobile.webp" alt="Evergreen Lighting Malaysia mobile homepage" width="390" />
+  <img src="./docs/screenshots/home-mobile.webp" alt="Evergreen Malaysia mobile homepage" width="390" />
 </p>
 
 ## 🌿 What this website delivers
@@ -47,7 +47,7 @@
 | --- | --- | --- |
 | Home | `/` | Company brief, ten product categories, and four brands |
 | About | `/about-us` | Vision and mission, scope, why choose us, and board message |
-| Products | `/products` | Product category catalogue and availability contact link |
+| Products | `/products` | Illustrated product categories and an availability contact link |
 | Industries | `/our-industries` | Residential, industrial, commercial, and design collaboration |
 | News & CSR | `/news-csr` | Insight and community article index |
 | Article | `/news-csr/[slug]` | Statically generated editorial detail pages |
@@ -164,5 +164,5 @@ the legal notices, and add an appropriate provider-boundary test before release.
 
 ## 📄 License
 
-Private proprietary website for Evergreen Lighting Malaysia. All rights
+Private proprietary website for Evergreen Malaysia. All rights
 reserved.

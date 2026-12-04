@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms governing access to and use of the Evergreen Lighting Malaysia website.",
+    "Terms governing access to and use of the Evergreen Malaysia website.",
   path: "/terms-of-use",
   image: "/images/pages/industry-designers.webp",
   imageAlt: "Evergreen Lighting installation in a modern interior",
@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
         <p>
           Unless otherwise stated, the website design, text, graphics, logos,
           photographs, and other original material are owned by or licensed to
-          Evergreen Lighting Malaysia and are protected by applicable
+          Evergreen Malaysia and are protected by applicable
           intellectual-property laws.
         </p>
         <p>
@@ -89,7 +89,7 @@ const sections: LegalSection[] = [
             scrape, copy, or systematically extract content in a way that
             creates an unreasonable load or substitutes for the website; or
           </li>
-          <li>misrepresent an affiliation with Evergreen Lighting Malaysia.</li>
+          <li>misrepresent an affiliation with Evergreen Malaysia.</li>
         </ul>
       </>
     ),
@@ -167,7 +167,7 @@ export default function TermsOfUsePage() {
     <LegalPage
       eyebrow="Website information"
       title="Terms of Use"
-      summary="Clear, practical conditions for using the Evergreen Lighting Malaysia website and its content."
+      summary="Clear, practical conditions for using the Evergreen Malaysia website and its content."
       lastUpdated="4 December 2026"
       path="/terms-of-use"
       sections={sections}

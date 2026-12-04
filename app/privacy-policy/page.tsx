@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Evergreen Lighting Malaysia handles personal data, website enquiries, technical information, retention, and privacy requests.",
+    "How Evergreen Malaysia handles personal data, website enquiries, technical information, retention, and privacy requests.",
   path: "/privacy-policy",
   image: "/images/pages/industry-designers.webp",
   imageAlt: "Evergreen Lighting installation in a modern interior",
@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          This notice explains how Evergreen Lighting Malaysia (“Evergreen”,
+          This notice explains how Evergreen Malaysia (“Evergreen”,
           “we”, “our”, or “us”) handles personal data when you visit this
           website, contact us, or communicate with our team about a product,
           service, project, or business relationship.

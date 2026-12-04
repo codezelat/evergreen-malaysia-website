@@ -34,7 +34,7 @@ export async function generateMetadata({
       type: "article",
       locale: "en_MY",
       url: `/news-csr/${article.slug}`,
-      siteName: "Evergreen Lighting Malaysia",
+      siteName: "Evergreen Malaysia",
       title: article.title,
       description: article.excerpt,
       publishedTime: article.date,
@@ -81,12 +81,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     },
     author: {
       "@type": "Organization",
-      name: "Evergreen Lighting Malaysia",
+      name: "Evergreen Malaysia",
       url: "https://evergreenmalaysia.com/",
     },
     publisher: {
       "@type": "Organization",
-      name: "Evergreen Lighting Malaysia",
+      name: "Evergreen Malaysia",
       url: "https://evergreenmalaysia.com/",
       logo: {
         "@type": "ImageObject",

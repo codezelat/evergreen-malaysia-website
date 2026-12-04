@@ -46,8 +46,8 @@ export default function ContactPage() {
             mobileSrc={contactHeroImage.mobileSrc}
             alt={contactHeroImage.alt}
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-evergreen-950/56" />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-evergreen-950/55 via-transparent to-evergreen-950/25" />
+          <div aria-hidden="true" className="absolute inset-0 bg-evergreen-950/40" />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-evergreen-950/45 via-transparent to-evergreen-950/25" />
           <div className="site-container relative flex min-h-[24rem] items-center justify-center pb-16 pt-28 text-center sm:min-h-[31rem]">
             <h1 id="contact-heading" className="text-[clamp(2rem,5.2vw,4.65rem)] font-bold leading-[1.02] tracking-[-0.055em]">
               {title}
