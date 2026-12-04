@@ -50,18 +50,22 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <section id={scope.id} aria-labelledby="scope-heading" className="trade-anchor grid items-center gap-8 border-b border-evergreen-900/15 pb-12 lg:grid-cols-[1.32fr_0.68fr] lg:gap-14">
+          <section
+            id={scope.id}
+            aria-labelledby="scope-heading"
+            className="grid scroll-mt-8 items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14"
+          >
             <div>
               <h2 id="scope-heading" className="section-title">{scope.title}</h2>
-              <p className="body-copy mt-5 max-w-2xl">{scope.copy}</p>
+              <p className="body-copy mt-5 max-w-[52ch] text-pretty">{scope.copy}</p>
             </div>
-            <div className="relative aspect-[1.75/1] overflow-hidden">
+            <div className="relative aspect-2/1 overflow-hidden rounded-2xl bg-mist sm:rounded-3xl lg:aspect-[2.15/1]">
               <Image
-                src="/images/pages/mission-technology.webp"
-                alt=""
+                src="/images/pages/industry-industrial.webp"
+                alt="An industrial space with rows of overhead lighting"
                 fill
                 quality={82}
-                sizes="(min-width: 1024px) 410px, 90vw"
+                sizes="(min-width: 86rem) 640px, (min-width: 64rem) 46vw, 90vw"
                 className="object-cover"
               />
             </div>
