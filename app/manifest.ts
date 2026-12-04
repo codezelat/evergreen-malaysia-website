@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { companyDescription, companyName } from "@/lib/company";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Evergreen Lighting Malaysia",
+    name: companyName,
     short_name: "Evergreen Malaysia",
-    description:
-      "Innovative, energy-efficient lighting solutions for Malaysian homes, businesses, and architectural spaces.",
+    description: companyDescription,
     start_url: "/",
     display: "standalone",
     background_color: "#0d1c13",

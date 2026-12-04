@@ -1,253 +1,100 @@
+import { ArrowUpRight, Globe2, ShieldCheck, Target, UsersRound, type LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { InnerPageHero } from "@/components/pages/inner-page-hero";
-import { PageCta } from "@/components/pages/page-cta";
-import { Reveal } from "@/components/ui/reveal";
+import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { aboutSections, companyBrief } from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
+const title = "About";
+const path = "/about-us";
+const image = "/images/pages/industry-designers.webp";
+const imageAlt = "A sculptural pendant light in a modern interior";
+
 export const metadata = createPageMetadata({
-  title: "About Us",
+  title,
   description:
-    "Discover Evergreen Lighting Malaysia’s vision, experience, quality standards, and commitment to responsible lighting.",
-  path: "/about-us",
-  image: "/images/pages/about-hero-green.webp",
-  imageAlt:
-    "A naturally lit interior representing Evergreen Lighting Malaysia's sustainable approach",
+    "Learn about Evergreen’s vision, export and after-sales services, and message from the Board of Directors.",
+  path,
+  image,
+  imageAlt,
   imageWidth: 2400,
-  imageHeight: 2400,
+  imageHeight: 1004,
 });
 
-const milestones = [
-  {
-    year: "1997",
-    title: "A foundation in electrical manufacturing",
-    copy: "Evergreen’s manufacturing experience created a strong base in dependable products, quality processes, and responsive customer service.",
-  },
-  {
-    year: "2005",
-    title: "Growing across markets and applications",
-    copy: "The group expanded its lighting knowledge across residential, commercial, industrial, and decorative applications.",
-  },
-  {
-    year: "Today",
-    title: "A dedicated Malaysian lighting partner",
-    copy: "Evergreen Lighting Malaysia brings that practical experience to projects that value atmosphere, performance, and responsible energy use.",
-  },
-];
+const icons = {
+  "vision-mission": Target,
+  "our-scope": Globe2,
+  "why-choose-us": ShieldCheck,
+  "board-of-directors": UsersRound,
+} satisfies Record<(typeof aboutSections)[number]["id"], LucideIcon>;
 
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd current={title} path={path} />
       <SiteHeader />
-      <main>
-        <InnerPageHero
-          eyebrow="Evergreen Malaysia Limited"
-          title="Making Quality, Eco-Friendly Lighting Mainstream"
-          image="/images/pages/about-hero-green.webp"
-          imageAlt="A naturally lit interior filled with greenery"
-          stats={[
-            { value: "25+", label: "Years" },
-            { value: "600+", label: "Products" },
-            { value: "1,000+", label: "Projects" },
-            { value: "5,500+", label: "Clients" },
-          ]}
-        />
-
-        <section className="content-auto bg-white py-20 sm:py-24 lg:py-28">
-          <Reveal className="site-container grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-            <div>
-              <p className="eyebrow">About Us</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">
-                Evergreen Malaysia
-              </h2>
-              <p className="body-copy mt-6">
-                From our roots in electrical manufacturing to our vision for a
-                brighter Malaysia, Evergreen brings together practical
-                engineering knowledge and a deep appreciation for the way light
-                shapes a space.
-              </p>
-              <p className="body-copy mt-5">
-                We work with homeowners, designers, contractors, and project
-                teams to select lighting that balances visual comfort,
-                dependable performance, energy efficiency, and lasting style.
-                Our role goes beyond supplying a fixture: we help create places
-                that feel welcoming, productive, and memorable.
-              </p>
+      <main id="main-content">
+        <section aria-labelledby="about-heading" className="bg-evergreen-950 text-white">
+          <div className="site-container grid items-stretch lg:grid-cols-[1fr_1.02fr]">
+            <div className="self-center py-12 sm:py-16 lg:pr-12">
+              <p className="eyebrow text-[#b7dca5]">Since 2005</p>
+              <h1 id="about-heading" className="mt-4 text-[clamp(2.65rem,6vw,5.25rem)] font-semibold leading-none tracking-[-0.065em]">
+                About Evergreen
+              </h1>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-[#d3ded4] sm:text-base">{companyBrief}</p>
             </div>
-            <div className="relative aspect-[1.25/1] overflow-hidden">
+            <div className="relative -mx-[var(--page-gutter)] min-h-52 overflow-hidden sm:min-h-64 lg:mx-0">
               <Image
-                src="/images/pages/about-interior-project.webp"
-                alt="A warmly lit Evergreen interior"
+                src={image}
+                alt={imageAlt}
                 fill
-                quality={90}
-                sizes="(max-width: 1024px) 100vw, 450px"
+                loading="eager"
+                fetchPriority="high"
+                quality={78}
+                sizes="(min-width: 88rem) 630px, (min-width: 64rem) 46vw, 100vw"
                 className="object-cover"
               />
             </div>
-          </Reveal>
-        </section>
-
-        <section className="content-auto bg-white pb-20 sm:pb-24">
-          <div className="site-container space-y-10">
-            <Reveal className="grid items-center gap-8 bg-evergreen-800 p-6 text-white sm:p-10 lg:grid-cols-[0.68fr_1.32fr] lg:gap-14">
-              <div className="relative aspect-[1.45/1] overflow-hidden">
-                <Image
-                  src="/images/pages/vision-eye.webp"
-                  alt=""
-                  fill
-                  quality={90}
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="eyebrow !text-white/62">Vision</p>
-                <h2 className="mt-3 text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
-                  Light that elevates everyday life
-                </h2>
-                <p className="mt-5 text-sm leading-7 text-white/70">
-                  To make well-designed, energy-conscious lighting accessible
-                  across Malaysia, helping every home, workplace, and public
-                  space feel more comfortable, expressive, and enduring.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal className="grid items-center gap-8 border-b border-evergreen-900/15 pb-10 lg:grid-cols-[1.32fr_0.68fr] lg:gap-14">
-              <div>
-                <p className="eyebrow">Mission</p>
-                <h2 className="mt-3 text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
-                  Thoughtful solutions, delivered responsibly
-                </h2>
-                <p className="body-copy mt-5">
-                  We combine quality products, attentive guidance, and
-                  application knowledge to help clients make confident lighting
-                  decisions. We prioritise efficient technology, reliable
-                  service, and solutions designed around the needs of each
-                  project.
-                </p>
-              </div>
-              <div className="relative aspect-[1.45/1] overflow-hidden lg:order-last">
-                <Image
-                  src="/images/pages/mission-technology.webp"
-                  alt=""
-                  fill
-                  quality={90}
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
           </div>
         </section>
-
-        <section className="content-auto bg-mist py-20 sm:py-24 lg:py-28">
-          <div className="site-container">
-            <Reveal className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-              <div className="relative aspect-[1.35/1] overflow-hidden">
-                <Image
-                  src="/images/pages/team-at-work.webp"
-                  alt="Lighting professionals at work on a project"
-                  fill
-                  quality={90}
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="eyebrow">Our Story</p>
-                <h2 className="mt-3 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">
-                  Over 25 years in electronics manufacturing
-                </h2>
-                <p className="body-copy mt-5">
-                  Experience has taught us that lasting lighting begins with
-                  listening: understanding the space, the people using it, and
-                  the performance expected over time.
-                </p>
-              </div>
-            </Reveal>
-
-            <ol className="mt-14 border-l border-evergreen-800/30 lg:ml-[38%]">
-              {milestones.map((milestone) => (
-                <li key={milestone.year}>
-                  <Reveal className="relative border-b border-evergreen-900/10 py-8 pl-9 last:border-b-0">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[0.36rem] top-10 size-3 rounded-full bg-evergreen-600 ring-4 ring-mist"
-                    />
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.1em] text-evergreen-700">
-                      {milestone.year}
-                    </p>
-                    <h3 className="mt-2 text-lg font-bold tracking-[-0.03em]">
-                      {milestone.title}
-                    </h3>
-                    <p className="mt-3 max-w-3xl text-sm leading-7 text-black/58">
-                      {milestone.copy}
-                    </p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+        <div className="bg-[#fbfcfa] py-10 sm:py-16">
+          <div className="site-container grid items-start gap-8 lg:grid-cols-[0.29fr_0.71fr] lg:gap-12">
+            <nav aria-label="On this page" className="rounded-md border border-evergreen-950/15 bg-mist p-4 lg:sticky lg:top-5">
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-1">
+                {aboutSections.map(({ id, title }) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className="focus-ring flex min-h-11 items-center justify-between gap-3 rounded-sm px-2 py-2 text-sm font-semibold text-evergreen-950 hover:bg-white">
+                      {title}
+                      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-evergreen-800" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {aboutSections.map(({ id, title, copy }) => {
+                const Icon = icons[id];
+                return (
+                  <section key={id} id={id} aria-labelledby={`${id}-heading`} className="trade-anchor rounded-md border border-evergreen-950/15 bg-white p-6 sm:p-7">
+                    <span className="grid size-11 place-items-center rounded-md bg-mist text-evergreen-800">
+                      <Icon aria-hidden="true" className="size-5" strokeWidth={1.65} />
+                    </span>
+                    <h2 id={`${id}-heading`} className="mt-5 text-xl font-semibold tracking-[-0.04em] text-evergreen-950">
+                      {title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{copy}</p>
+                  </section>
+                );
+              })}
+              <Link href="/contact-us" prefetch={false} className="trade-button mt-2 justify-self-start">
+                Contact Us
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
           </div>
-        </section>
-
-        <section className="content-auto bg-white py-20 sm:py-24">
-          <Reveal className="site-container grid items-center gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
-            <div>
-              <p className="eyebrow">Trusted &amp; Certified</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">
-                Quality considered from selection to installation
-              </h2>
-              <p className="body-copy mt-5">
-                Our product decisions are guided by performance, electrical
-                safety, energy efficiency, and long-term value. Certifications
-                vary by product and market; our team can provide the relevant
-                documentation for your specification.
-              </p>
-            </div>
-            <Image
-              src="/images/home/certifications.webp"
-              alt="Lighting certification and quality marks"
-              width={1684}
-              height={912}
-              quality={90}
-              sizes="(max-width: 1024px) 90vw, 500px"
-              className="h-auto w-full object-contain"
-            />
-          </Reveal>
-        </section>
-
-        <section className="content-auto bg-evergreen-800 py-20 text-white sm:py-24">
-          <Reveal className="site-container grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-            <div>
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white/60">
-                Eco-Friendly Lighting Solutions
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">
-                Powering a greener future
-              </h2>
-              <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70">
-                Efficient LEDs, appropriate controls, durable components, and a
-                carefully planned lighting scheme can lower energy demand while
-                preserving comfort and atmosphere. We help clients consider
-                whole-life performance—not wattage alone.
-              </p>
-            </div>
-            <div className="relative aspect-square max-w-sm overflow-hidden justify-self-end">
-              <Image
-                src="/images/pages/about-hero-green.webp"
-                alt=""
-                fill
-                quality={90}
-                sizes="380px"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-        </section>
-
-        <PageCta />
+        </div>
       </main>
       <SiteFooter />
     </>

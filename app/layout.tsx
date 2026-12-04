@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { companyDescription, companyName, siteOrigin, tradeImage } from "@/lib/company";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -12,28 +13,18 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://evergreenmalaysia.com"),
-  applicationName: "Evergreen Lighting Malaysia",
-  authors: [{ name: "Evergreen Lighting Malaysia" }],
-  creator: "Evergreen Lighting Malaysia",
-  publisher: "Evergreen Lighting Malaysia",
-  category: "Lighting",
+  metadataBase: new URL(siteOrigin),
+  applicationName: companyName,
+  authors: [{ name: companyName }],
+  creator: companyName,
+  publisher: companyName,
+  category: "International trade",
   manifest: "/manifest.webmanifest",
   title: {
-    default: "Evergreen Lighting Malaysia | Illuminate Your World",
-    template: "%s | Evergreen Lighting Malaysia",
+    default: `${companyName} | Export & Trade Liaison`,
+    template: `%s | ${companyName}`,
   },
-  description:
-    "Innovative, energy-efficient lighting solutions for Malaysian homes, businesses, and architectural spaces.",
-  keywords: [
-    "Evergreen Lighting Malaysia",
-    "lighting solutions Malaysia",
-    "indoor lighting",
-    "outdoor lighting",
-    "decorative lighting",
-    "commercial lighting",
-    "energy-efficient lighting",
-  ],
+  description: companyDescription,
   alternates: {
     canonical: "/",
   },
@@ -41,25 +32,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_MY",
     url: "/",
-    siteName: "Evergreen Lighting Malaysia",
-    title: "Evergreen Lighting Malaysia | Illuminate Your World",
-    description:
-      "Innovative, energy-efficient lighting for homes, commercial spaces, and architectural projects.",
+    siteName: companyName,
+    title: `${companyName} | Export & Trade Liaison`,
+    description: companyDescription,
     images: [
       {
-        url: "/images/pages/industry-designers.webp",
-        width: 2400,
-        height: 1004,
-        alt: "Evergreen Lighting feature installation in a modern interior",
+        url: tradeImage.src,
+        width: tradeImage.width,
+        height: tradeImage.height,
+        alt: tradeImage.alt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Evergreen Lighting Malaysia",
-    description:
-      "Innovative, energy-efficient lighting for spaces that inspire.",
-    images: ["/images/pages/industry-designers.webp"],
+    title: companyName,
+    description: companyDescription,
+    images: [tradeImage.src],
   },
   robots: {
     index: true,

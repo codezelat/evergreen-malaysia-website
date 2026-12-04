@@ -1,77 +1,47 @@
-import { ArrowUpRight, Box, BriefcaseBusiness, Clock3, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
-const stats = [
-  { value: "25+", label: "Years", icon: Clock3 },
-  { value: "600+", label: "Products", icon: Box },
-  { value: "1,000+", label: "Projects", icon: BriefcaseBusiness },
-  { value: "5,500+", label: "Clients", icon: Users },
-];
+import { companyBrief, companyHeadline, tradeImage } from "@/lib/company";
 
 export function Hero() {
   return (
     <section
-      id="home"
       aria-labelledby="hero-heading"
-      className="relative min-h-svh overflow-hidden bg-evergreen-950 text-white"
+      className="bg-evergreen-950 text-white"
     >
-      <Image
-        src="/images/pages/industry-designers.webp"
-        alt="Sculptural Evergreen lighting installation in a modern interior"
-        fill
-        priority
-        quality={90}
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,13,9,.86)_0%,rgba(6,13,9,.54)_43%,rgba(6,13,9,.08)_78%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,12,8,.64)_0%,transparent_45%)]" />
-
-      <div className="site-container relative z-10 flex min-h-svh flex-col justify-end pb-14 pt-32 lg:pb-16">
-        <div className="max-w-[38rem] animate-[hero-in_.9s_cubic-bezier(.22,1,.36,1)_both]">
+      <div className="site-container grid lg:min-h-[35rem] lg:grid-cols-[1fr_1.02fr]">
+        <div className="relative self-center py-12 sm:py-16 lg:py-20 lg:pr-10 xl:pr-16">
+          <p className="eyebrow flex items-center gap-3 text-[#b7dca5]">
+            <span aria-hidden="true" className="h-px w-7 bg-current" />
+            Since 2005
+          </p>
           <h1
             id="hero-heading"
-            className="max-w-[10ch] text-[clamp(2.75rem,7vw,5.35rem)] font-bold leading-[0.94] tracking-[-0.058em]"
+            className="mt-5 max-w-[12ch] text-[clamp(2.55rem,5.2vw,5rem)] font-semibold leading-[1.015] tracking-[-0.068em]"
           >
-            Illuminate Your World With Us
+            {companyHeadline}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-sm font-medium leading-7 text-white/78 sm:text-base">
-            Transform your space with innovative indoor, outdoor, and decorative
-            lighting services.
+          <p className="mt-5 max-w-[30rem] text-sm leading-7 text-[#d3ded4] sm:text-base">
+            {companyBrief}
           </p>
-          <Link
-            href="#industries"
-            className="focus-ring group mt-7 inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.08em]"
-          >
-            Explore Our Services
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
+          <Link href="/products" prefetch={false} className="trade-button trade-button-light mt-7">
+            Explore products
+            <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-
-        <ul
-          aria-label="Evergreen at a glance"
-          className="mt-12 grid max-w-[45rem] grid-cols-2 gap-x-5 gap-y-7 border-t border-white/20 pt-7 sm:grid-cols-4"
-        >
-          {stats.map(({ value, label, icon: Icon }) => (
-            <li key={label} className="flex items-center gap-3">
-              <Icon
-                aria-hidden="true"
-                className="size-6 shrink-0 text-evergreen-500"
-                strokeWidth={1.5}
-              />
-              <div>
-                <p className="text-[0.62rem] font-medium text-white/62">
-                  {label}
-                </p>
-                <p className="text-lg font-bold tracking-tight">{value}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="relative isolate -mx-[var(--page-gutter)] min-h-56 overflow-hidden bg-evergreen-900 sm:min-h-80 lg:mx-0 lg:rounded-none">
+          <Image
+            src={tradeImage.src}
+            alt={tradeImage.alt}
+            fill
+            fetchPriority="high"
+            loading="eager"
+            quality={78}
+            sizes="(min-width: 88rem) 630px, (min-width: 64rem) 46vw, 100vw"
+            className="object-cover object-center"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-evergreen-950/24 via-transparent lg:bg-linear-to-r" />
+        </div>
       </div>
     </section>
   );

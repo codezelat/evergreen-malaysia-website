@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { companyName } from "@/lib/company";
 
 type PageMetadataOptions = {
   title: string;
@@ -19,7 +20,7 @@ export function createPageMetadata({
   imageWidth,
   imageHeight,
 }: PageMetadataOptions): Metadata {
-  const socialTitle = `${title} | Evergreen Lighting Malaysia`;
+  const socialTitle = `${title} | ${companyName}`;
 
   return {
     title,
@@ -29,7 +30,7 @@ export function createPageMetadata({
       type: "website",
       locale: "en_MY",
       url: path,
-      siteName: "Evergreen Lighting Malaysia",
+      siteName: companyName,
       title: socialTitle,
       description,
       images: [

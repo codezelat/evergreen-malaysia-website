@@ -5,13 +5,12 @@
 <h1 align="center">Evergreen Lighting Malaysia</h1>
 
 <p align="center">
-  A fast, elegant, and accessible lighting website built for Malaysian homes,
-  businesses, designers, and landmark spaces.
+  The public website for Evergreen’s export and trade liaison business in China and Hong Kong.
 </p>
 
 <p align="center">
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.2-111b15?style=flat-square&logo=nextdotjs" />
-  <img alt="React 19" src="https://img.shields.io/badge/React-19.2-111b15?style=flat-square&logo=react" />
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.5-111b15?style=flat-square&logo=nextdotjs" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19.3-111b15?style=flat-square&logo=react" />
   <img alt="TypeScript 6" src="https://img.shields.io/badge/TypeScript-6.0-111b15?style=flat-square&logo=typescript" />
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4.3-111b15?style=flat-square&logo=tailwindcss" />
 </p>
@@ -30,9 +29,9 @@
 
 - Responsive, mobile-first layouts with a restrained Evergreen visual system
 - Local, optimized imagery and self-hosted Montserrat typography
-- Smooth reveal and carousel motion with reduced-motion support
+- Lightweight interactions with reduced-motion support
 - Server Components by default and narrowly scoped client-side interactivity
-- Complete company, industry, news, contact, legal, and accessibility content
+- Product categories, brand portfolio, company information, contact details, and trade enquiries
 - Privacy-aware live Google Maps that load only after a visitor chooses to
   connect
 - Static generation for fast delivery and predictable hosting costs
@@ -46,12 +45,13 @@
 
 | Area | Route | Purpose |
 | --- | --- | --- |
-| Home | `/` | Brand story, certifications, experience, industries, news, and CTA |
-| About | `/about-us` | Vision, mission, milestones, team, and distribution |
+| Home | `/` | Company brief, ten product categories, and four brands |
+| About | `/about-us` | Vision and mission, scope, why choose us, and board message |
+| Products | `/products` | Product categories with category-specific enquiry links |
 | Industries | `/our-industries` | Residential, industrial, commercial, and design collaboration |
 | News & CSR | `/news-csr` | Insight and community article index |
 | Article | `/news-csr/[slug]` | Statically generated editorial detail pages |
-| Contact | `/contact-us` | Locations and privacy-aware email enquiry flow |
+| Contact Us | `/contact-us` | Phone, addresses, click-to-load maps, and an email enquiry form |
 | Privacy | `/privacy-policy` | Personal-data handling notice |
 | Terms | `/terms-of-use` | Website usage conditions |
 | Cookies | `/cookie-policy` | Current cookie and browser-storage position |
@@ -67,7 +67,6 @@ A custom no-index 404 page handles unknown routes. The site also publishes
 - **UI:** React 19 and Tailwind CSS 4
 - **Language:** TypeScript 6 in strict mode
 - **Motion:** Motion for React
-- **Carousel:** Embla Carousel
 - **Icons:** Lucide React
 - **Images:** `next/image` with AVIF/WebP negotiation and long-lived caching
 - **Font:** Self-hosted Montserrat through `next/font`
@@ -100,6 +99,7 @@ Run the complete repository gate before every handoff:
 ```bash
 npm run check
 npm audit --omit=dev
+git diff --check
 ```
 
 `npm run check` runs ESLint, strict TypeScript validation, and the optimized
@@ -120,12 +120,13 @@ app/
 ├── robots.ts                Search crawler policy
 └── sitemap.ts               Canonical route discovery
 components/
-├── home/                    Homepage sections and carousel
+├── home/                    Homepage hero and brand portfolio
 ├── layout/                  Shared header and footer
 ├── pages/                   Inner-page, map, form, and legal-page components
 ├── seo/                     Safe JSON-LD rendering
 └── ui/                      Shared links and motion primitives
 lib/
+├── company.ts               Company, products, brands, and contact details
 ├── metadata.ts              Shared canonical and social metadata builder
 └── news.ts                  Typed editorial content source
 public/images/

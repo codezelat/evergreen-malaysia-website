@@ -18,7 +18,7 @@ export function InteractiveMap({
   const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
   return (
-    <div className="relative min-h-72 overflow-hidden bg-[#e4ebe5] sm:min-h-80">
+    <div className="relative min-h-72 overflow-hidden rounded-md bg-[#e4ebe5] sm:min-h-80">
       {isLoaded ? (
         <iframe
           title={title}
@@ -39,14 +39,14 @@ export function InteractiveMap({
               <MapPinned aria-hidden="true" className="size-6" />
             </span>
             <p className="mt-4 text-sm font-bold text-evergreen-950">{title}</p>
-            <p className="mt-2 text-xs leading-5 text-evergreen-950/60">
+            <p className="mt-2 text-xs leading-5 text-evergreen-950/75">
               Load the live Google map only when you need it. Google may receive
               technical request data after you continue.
             </p>
             <button
               type="button"
               onClick={() => setIsLoaded(true)}
-              className="focus-ring mt-5 inline-flex min-h-11 items-center justify-center bg-evergreen-700 px-5 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-evergreen-900"
+              className="focus-ring mt-5 inline-flex min-h-11 items-center justify-center bg-evergreen-800 px-5 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-evergreen-900"
             >
               Load interactive map
             </button>

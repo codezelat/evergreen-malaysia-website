@@ -28,7 +28,7 @@ export default function NewsPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <InnerPageHero
           eyebrow="News & CSR"
           title="News & CSR from Evergreen Lighting Malaysia"

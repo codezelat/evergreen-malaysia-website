@@ -71,7 +71,7 @@ export default function IndustriesPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="relative min-h-[31rem] overflow-hidden bg-evergreen-950 text-white sm:min-h-[35rem]">
           <div className="absolute inset-0 grid grid-cols-3 sm:grid-cols-5">
             {heroImages.map((image, index) => (

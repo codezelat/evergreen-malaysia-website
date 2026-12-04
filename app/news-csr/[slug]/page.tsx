@@ -128,7 +128,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="relative min-h-[27rem] overflow-hidden bg-evergreen-950 text-white sm:min-h-[31rem]">
           <Image
             src="/images/pages/news-hero.webp"

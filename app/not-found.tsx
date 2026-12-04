@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-evergreen-950 text-white">
+      <main id="main-content" className="bg-evergreen-950 text-white">
         <section className="site-container flex min-h-[72vh] items-center py-32">
           <div className="max-w-3xl">
             <p className="eyebrow text-white/55">Error 404</p>

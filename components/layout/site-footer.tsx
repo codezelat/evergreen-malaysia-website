@@ -1,13 +1,12 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { companyEmail, companyName, contactPhones, primaryNavigation } from "@/lib/company";
 
-const footerNavigation = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
+const companyNavigation = [
+  { label: "Our brands", href: "/#brands" },
   { label: "Our Industries", href: "/our-industries" },
   { label: "News & CSR", href: "/news-csr" },
-  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const legalNavigation = [
@@ -17,89 +16,82 @@ const legalNavigation = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
+const footerLink = "focus-ring inline-flex min-h-8 items-center text-sm text-[#cdd9ce] transition-colors hover:text-white hover:underline hover:underline-offset-4";
+
 export function SiteFooter() {
   return (
-    <footer className="bg-[#151716] text-white">
-      <div className="site-container grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.2fr_0.65fr_0.7fr_1fr] lg:py-16">
-        <div className="max-w-md">
-          <Image
-            src="/images/home/evergreen-malaysia-logo.png"
-            alt="Evergreen Malaysia Limited"
-            width={989}
-            height={252}
-            quality={90}
-            className="mb-6 h-auto w-40"
-          />
-          <p className="text-sm leading-7 text-white/58">
-            Creating enduring, energy-conscious lighting experiences for homes,
-            businesses, and landmark spaces across Malaysia.
+    <footer className="bg-evergreen-950 text-white">
+      <div className="site-container grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:py-13 lg:grid-cols-[1.1fr_0.6fr_0.7fr_1fr] lg:gap-10">
+        <div className="col-span-2 lg:col-span-1">
+          <Link prefetch={false} href="/" aria-label={`${companyName} home`} className="focus-ring inline-block">
+            <Image
+              src="/images/home/evergreen-malaysia-logo.png"
+              alt=""
+              width={989}
+              height={252}
+              sizes="170px"
+              quality={82}
+              className="h-auto w-[10.6rem]"
+            />
+          </Link>
+          <p className="mt-4 max-w-[19rem] text-sm leading-6 text-[#cdd9ce]">
+            Delivering quality products worldwide since 2005.
           </p>
         </div>
-
-        <div>
-          <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.12em]">
-            Information
-          </h2>
-          <ul className="space-y-3">
-            {legalNavigation.map((item) => (
-              <li key={item.label}>
-                <Link
-                  href={item.href}
-                  className="focus-ring text-sm text-white/58 transition-colors hover:text-white"
-                >
-                  {item.label}
-                </Link>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore" className="mb-2 text-sm font-semibold">Explore</h2>
+          <ul>
+            {primaryNavigation.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false} className={footerLink}>{label}</Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.12em]">
-            Main Menu
-          </h2>
-          <ul className="space-y-3">
-            {footerNavigation.map((item) => (
-              <li key={item.label}>
-                <Link
-                  href={item.href}
-                  className="focus-ring text-sm text-white/58 transition-colors hover:text-white"
-                >
-                  {item.label}
-                </Link>
+        </nav>
+        <nav aria-labelledby="footer-company">
+          <h2 id="footer-company" className="mb-2 text-sm font-semibold">Company</h2>
+          <ul>
+            {companyNavigation.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false} className={footerLink}>{label}</Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.12em]">
-            Contact Us
-          </h2>
-          <ul className="space-y-4 text-sm text-white/58">
-            <li className="flex items-start gap-3">
-              <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>Malaysia</span>
-            </li>
+        </nav>
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="mb-2 text-sm font-semibold">Contact Us</h2>
+          <ul>
+            {contactPhones.map(({ label, number }) => (
+              <li key={number}>
+                <a href={`tel:${number}`} className={`${footerLink} gap-2`}>
+                  <Phone aria-hidden="true" className="size-4 shrink-0" />
+                  {label}
+                </a>
+              </li>
+            ))}
             <li>
-              <a
-                href="mailto:evergreenlk@gmail.com"
-                className="focus-ring flex items-center gap-3 transition-colors hover:text-white"
-              >
+              <a href={`mailto:${companyEmail}`} className={`${footerLink} gap-2`}>
                 <Mail aria-hidden="true" className="size-4 shrink-0" />
-                evergreenlk@gmail.com
+                {companyEmail}
               </a>
             </li>
           </ul>
         </div>
       </div>
-
-      <div className="border-t border-white/10">
-        <div className="site-container py-5 text-[0.68rem] text-white/60">
-          <p>
-            © {new Date().getFullYear()} Evergreen Lighting Malaysia. All
-            Rights Reserved.
+      <div className="border-t border-white/14">
+        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+          <p className="text-xs text-[#cdd9ce]">
+            © {new Date().getFullYear()} {companyName}.
           </p>
+          <nav aria-label="Legal information">
+            <ul className="flex flex-wrap gap-x-5">
+              {legalNavigation.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} prefetch={false} className={`${footerLink} !text-xs`}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

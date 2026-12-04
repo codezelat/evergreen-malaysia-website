@@ -1,51 +1,43 @@
-import { AboutSection } from "@/components/home/about-section";
-import { CertificationSection } from "@/components/home/certification-section";
-import { ClientCta } from "@/components/home/client-cta";
-import { EcoSection } from "@/components/home/eco-section";
-import { ExperienceSection } from "@/components/home/experience-section";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { BrandSection } from "@/components/home/brand-section";
 import { Hero } from "@/components/home/hero";
-import { IndustriesSection } from "@/components/home/industries-section";
-import { NewsSection } from "@/components/home/news-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProductGrid } from "@/components/pages/product-grid";
 import { JsonLd } from "@/components/seo/json-ld";
+import {
+  companyAddress, companyDescription, companyEmail, companyName, contactPhones,
+  operationalAddress, siteOrigin,
+} from "@/lib/company";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://evergreenmalaysia.com/#website",
-      name: "Evergreen Lighting Malaysia",
-      url: "https://evergreenmalaysia.com/",
-      description:
-        "Innovative, energy-efficient lighting solutions for Malaysian homes, businesses, and architectural spaces.",
+      "@id": `${siteOrigin}/#website`,
+      name: companyName,
+      url: `${siteOrigin}/`,
+      description: companyDescription,
+      publisher: { "@id": `${siteOrigin}/#organization` },
       inLanguage: "en-MY",
     },
     {
       "@type": "Organization",
-      "@id": "https://evergreenmalaysia.com/#organization",
-      name: "Evergreen Lighting Malaysia",
-      url: "https://evergreenmalaysia.com/",
+      "@id": `${siteOrigin}/#organization`,
+      name: companyName,
+      url: `${siteOrigin}/`,
       logo: {
         "@type": "ImageObject",
-        url: "https://evergreenmalaysia.com/images/home/evergreen-malaysia-logo-dark.png",
+        url: `${siteOrigin}/images/home/evergreen-malaysia-logo-dark.png`,
         width: 989,
         height: 252,
       },
-      image: {
-        "@type": "ImageObject",
-        url: "https://evergreenmalaysia.com/images/pages/industry-designers.webp",
-        width: 2400,
-        height: 1004,
-        caption:
-          "Sculptural Evergreen lighting installation in a modern interior",
-      },
-      email: "evergreenlk@gmail.com",
-      areaServed: {
-        "@type": "Country",
-        name: "Malaysia",
-      },
+      email: companyEmail,
+      telephone: contactPhones.map(({ number }) => number),
+      address: [companyAddress.schema, operationalAddress.schema],
+      areaServed: "Worldwide",
       sameAs: ["https://evergreen.lk/"],
     },
   ],
@@ -56,15 +48,26 @@ export default function HomePage() {
     <>
       <JsonLd data={websiteJsonLd} />
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <Hero />
-        <AboutSection />
-        <CertificationSection />
-        <ExperienceSection />
-        <EcoSection />
-        <IndustriesSection />
-        <NewsSection />
-        <ClientCta />
+        <section id="solutions" aria-labelledby="solutions-heading" className="bg-[#fbfcfa] py-14 sm:py-20">
+          <div className="site-container">
+            <h2 id="solutions-heading" className="section-title mb-7 sm:mb-9">
+              Our Solutions
+            </h2>
+            <ProductGrid />
+          </div>
+        </section>
+        <BrandSection />
+        <section className="site-container flex flex-wrap items-center justify-between gap-6 py-11 sm:py-14">
+          <h2 className="text-2xl leading-tight font-semibold tracking-[-0.045em] text-evergreen-950 sm:text-3xl">
+            Have a trade enquiry?
+          </h2>
+          <Link href="/contact-us#enquiry" prefetch={false} className="trade-button">
+            Contact Us
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </section>
       </main>
       <SiteFooter />
     </>

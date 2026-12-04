@@ -122,3 +122,46 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+.trade-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 0.25rem;
+  padding: 0.625rem 1rem;
+  background: var(--color-evergreen-900);
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.35;
+  transition: background-color 160ms ease;
+}
+
+.trade-button:hover {
+  background-color: var(--color-evergreen-800);
+}
+
+.trade-button-light {
+  background: #d7edc8;
+  color: var(--color-evergreen-950);
+}
+
+.trade-button-light:hover {
+  background-color: #e9f5e2;
+}
+
+.trade-button:focus-visible {
+  outline: 2px solid var(--color-evergreen-500);
+  outline-offset: 4px;
+}
+
+.trade-anchor {
+  scroll-margin-block-start: 1.25rem;
+}
+
+.trade-anchor:target {
+  outline: 2px solid var(--color-evergreen-800);
+  outline-offset: 3px;
+}

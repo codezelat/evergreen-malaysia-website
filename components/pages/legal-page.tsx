@@ -32,7 +32,7 @@ export function LegalPage({
     <>
       <BreadcrumbJsonLd current={title} path={path} />
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="relative min-h-[26rem] overflow-hidden bg-evergreen-950 text-white">
           <Image
             src="/images/pages/about-hero-green.webp"

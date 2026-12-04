@@ -1,3 +1,5 @@
+import { siteOrigin } from "@/lib/company";
+
 type JsonLdProps = {
   data: Record<string, unknown>;
 };
@@ -32,13 +34,13 @@ export function BreadcrumbJsonLd({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://evergreenmalaysia.com/",
+            item: `${siteOrigin}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: current,
-            item: `https://evergreenmalaysia.com${path}`,
+            item: `${siteOrigin}${path}`,
           },
         ],
       }}
