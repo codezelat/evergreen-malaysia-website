@@ -18,7 +18,7 @@ export function InteractiveMap({
   const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
   return (
-    <div className="relative min-h-72 overflow-hidden rounded-md bg-[#e4ebe5] sm:min-h-80">
+    <div className="relative min-h-72 overflow-hidden bg-[#e4ebe5] sm:min-h-80">
       {isLoaded ? (
         <iframe
           title={title}

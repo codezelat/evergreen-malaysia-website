@@ -19,7 +19,7 @@ export default function NotFound() {
       <main id="main-content" className="bg-evergreen-950 text-white">
         <section className="site-container flex min-h-[72vh] items-center py-32">
           <div className="max-w-3xl">
-            <p className="eyebrow text-white/55">Error 404</p>
+            <p className="eyebrow eyebrow-on-dark">Error 404</p>
             <h1 className="mt-4 text-[clamp(3.4rem,10vw,8rem)] font-bold leading-[0.92] tracking-[-0.07em]">
               Page not found.
             </h1>

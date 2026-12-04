@@ -5,14 +5,14 @@ import { companyName } from "@/lib/company";
 
 export function SiteHeader() {
   return (
-    <header className="relative z-50 border-b border-evergreen-950/10 bg-white text-evergreen-950">
+    <header className="absolute inset-x-0 top-0 z-50 border-b border-white/10 bg-evergreen-950/75 text-white backdrop-blur-md [--focus-color:#b7dca5]">
       <a
         href="#main-content"
         className="focus-ring sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:bg-white focus:px-4 focus:py-3 focus:text-evergreen-950"
       >
         Skip to content
       </a>
-      <div className="site-container flex h-[4.5rem] items-center justify-between gap-4 sm:h-[4.75rem]">
+      <div className="site-container flex h-[4.65rem] items-center justify-between gap-4">
         <Link
           href="/"
           prefetch={false}
@@ -20,14 +20,14 @@ export function SiteHeader() {
           className="focus-ring block shrink-0"
         >
           <Image
-            src="/images/home/evergreen-malaysia-logo-dark.png"
+            src="/images/home/evergreen-malaysia-logo.png"
             alt=""
             width={989}
             height={252}
-            sizes="(min-width: 640px) 175px, 145px"
+            sizes="150px"
             quality={82}
             loading="eager"
-            className="h-auto w-[9rem] sm:w-[10.9rem]"
+            className="h-auto w-[9.4rem]"
           />
         </Link>
         <SiteNavigation />

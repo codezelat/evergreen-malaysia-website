@@ -103,7 +103,8 @@ git diff --check
 ```
 
 `npm run check` runs ESLint, strict TypeScript validation, and the optimized
-Next.js production build.
+Next.js production build. If the environment blocks the Turbopack worker
+socket, run the same checks with `npm run check -- -- --webpack`.
 
 Rendered changes should additionally be checked in a real browser at desktop
 and mobile widths, including navigation, interactive controls, lazy-loaded

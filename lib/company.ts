@@ -2,7 +2,6 @@ export const siteOrigin = "https://evergreenmalaysia.com";
 export const companyName = "Evergreen Lighting Malaysia";
 export const companyEmail = "evergreenlk@gmail.com";
 
-export const companyHeadline = "Delivering quality products worldwide";
 export const companyBrief =
   "We specialize in exporting and acting as a liaison in China & Hong Kong for all your trading needs.";
 export const companyDescription =
@@ -89,9 +88,9 @@ export const operationalAddress = {
 export const companyAddress = hongKongAddress;
 export const warehouseAddress = hongKongAddress;
 
-export const tradeImage = {
-  src: "/images/home/global-trade.webp",
-  alt: "Illustration of shipping containers and quay cranes at a port",
-  width: 1440,
-  height: 1080,
+export const heroImage = {
+  src: "/images/pages/industry-designers.webp",
+  alt: "Sculptural pendant lighting in a modern interior",
+  width: 2400,
+  height: 1004,
 } as const;

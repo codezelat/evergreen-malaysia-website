@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { companyDescription, companyName, siteOrigin, tradeImage } from "@/lib/company";
+import { companyDescription, companyName, siteOrigin, heroImage } from "@/lib/company";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     description: companyDescription,
     images: [
       {
-        url: tradeImage.src,
-        width: tradeImage.width,
-        height: tradeImage.height,
-        alt: tradeImage.alt,
+        url: heroImage.src,
+        width: heroImage.width,
+        height: heroImage.height,
+        alt: heroImage.alt,
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: companyName,
     description: companyDescription,
-    images: [tradeImage.src],
+    images: [heroImage.src],
   },
   robots: {
     index: true,

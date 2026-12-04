@@ -28,8 +28,9 @@ export function InnerPageHero({
         src={image}
         alt={imageAlt}
         fill
-        priority={priority}
-        quality={90}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        quality={82}
         sizes="100vw"
         className="object-cover"
       />

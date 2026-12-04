@@ -1,7 +1,11 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { AboutSection } from "@/components/home/about-section";
 import { BrandSection } from "@/components/home/brand-section";
+import { CertificationSection } from "@/components/home/certification-section";
+import { ClientCta } from "@/components/home/client-cta";
+import { EcoSection } from "@/components/home/eco-section";
+import { ExperienceSection } from "@/components/home/experience-section";
 import { Hero } from "@/components/home/hero";
+import { NewsSection } from "@/components/home/news-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ProductGrid } from "@/components/pages/product-grid";
@@ -50,24 +54,21 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main-content">
         <Hero />
-        <section id="solutions" aria-labelledby="solutions-heading" className="bg-[#fbfcfa] py-14 sm:py-20">
+        <AboutSection />
+        <CertificationSection />
+        <ExperienceSection />
+        <EcoSection />
+        <section id="solutions" aria-labelledby="solutions-heading" className="bg-white py-20 sm:py-24 lg:py-28">
           <div className="site-container">
-            <h2 id="solutions-heading" className="section-title mb-7 sm:mb-9">
+            <h2 id="solutions-heading" className="section-title mb-10">
               Our Solutions
             </h2>
             <ProductGrid />
           </div>
         </section>
         <BrandSection />
-        <section className="site-container flex flex-wrap items-center justify-between gap-6 py-11 sm:py-14">
-          <h2 className="text-2xl leading-tight font-semibold tracking-[-0.045em] text-evergreen-950 sm:text-3xl">
-            Have a trade enquiry?
-          </h2>
-          <Link href="/contact-us#enquiry" prefetch={false} className="trade-button">
-            Contact Us
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </section>
+        <NewsSection />
+        <ClientCta />
       </main>
       <SiteFooter />
     </>
