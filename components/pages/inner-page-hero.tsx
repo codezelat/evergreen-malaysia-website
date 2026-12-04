@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ResponsiveHeroImage } from "@/components/pages/responsive-hero-image";
 
 type Stat = {
   value: string;
@@ -10,8 +11,8 @@ type InnerPageHeroProps = {
   title: string;
   image: string;
   imageAlt?: string;
+  mobileImage?: string;
   stats?: Stat[];
-  priority?: boolean;
 };
 
 export function InnerPageHero({
@@ -19,21 +20,25 @@ export function InnerPageHero({
   title,
   image,
   imageAlt = "",
+  mobileImage,
   stats,
-  priority = true,
 }: InnerPageHeroProps) {
   return (
     <section className="relative min-h-[31rem] overflow-hidden bg-evergreen-950 text-white sm:min-h-[35rem]">
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        loading={priority ? "eager" : undefined}
-        fetchPriority={priority ? "high" : undefined}
-        quality={82}
-        sizes="100vw"
-        className="object-cover"
-      />
+      {mobileImage ? (
+        <ResponsiveHeroImage src={image} mobileSrc={mobileImage} alt={imageAlt} />
+      ) : (
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          loading="eager"
+          fetchPriority="high"
+          quality={82}
+          sizes="100vw"
+          className="object-cover"
+        />
+      )}
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,18,11,.9),rgba(6,18,11,.46)_52%,rgba(6,18,11,.66))]" />
       <div className="absolute inset-0 bg-gradient-to-t from-evergreen-950/90 via-transparent to-evergreen-950/25" />
 
