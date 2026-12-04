@@ -89,8 +89,17 @@ export const companyAddress = hongKongAddress;
 export const warehouseAddress = hongKongAddress;
 
 export const heroImage = {
-  src: "/images/pages/industry-designers.webp",
-  alt: "Sculptural pendant lighting in a modern interior",
-  width: 2400,
-  height: 1004,
+  src: "/images/home/evergreen-interior-hero.webp",
+  mobileSrc: "/images/home/evergreen-interior-hero-mobile.webp",
+  alt: "Warm sculptural lighting in a contemporary living room",
+  width: 1600,
+  height: 900,
+} as const;
+
+export const contactHeroImage = {
+  src: "/images/pages/contact-studio-hero.webp",
+  mobileSrc: "/images/pages/contact-studio-hero-mobile.webp",
+  alt: "A warmly lit consultation studio with a desk lamp and material samples",
+  width: 1600,
+  height: 900,
 } as const;

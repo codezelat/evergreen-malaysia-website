@@ -20,7 +20,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           These terms govern your use of evergreenmalaysia.com and the
-          information, imagery, and enquiry features made available through it.
+          information, imagery, and contact details made available through it.
           By accessing the website, you agree to use it in accordance with these
           terms and applicable Malaysian law.
         </p>
@@ -100,8 +100,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          The contact form prepares an email in your own email application. An
-          enquiry does not create a contract or guarantee acceptance,
+          An enquiry does not create a contract or guarantee acceptance,
           availability, pricing, or a response within a particular period.
         </p>
         <p>
@@ -169,7 +168,7 @@ export default function TermsOfUsePage() {
       eyebrow="Website information"
       title="Terms of Use"
       summary="Clear, practical conditions for using the Evergreen Lighting Malaysia website and its content."
-      lastUpdated="27 July 2026"
+      lastUpdated="4 December 2026"
       path="/terms-of-use"
       sections={sections}
     />

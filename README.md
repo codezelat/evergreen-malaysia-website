@@ -31,13 +31,13 @@
 - Local, optimized imagery and self-hosted Montserrat typography
 - Lightweight interactions with reduced-motion support
 - Server Components by default and narrowly scoped client-side interactivity
-- Product categories, brand portfolio, company information, contact details, and trade enquiries
+- Product categories, brand portfolio, company information, and direct contact options
 - Privacy-aware live Google Maps that load only after a visitor chooses to
   connect
 - Static generation for fast delivery and predictable hosting costs
 - Canonical metadata, Open Graph cards, structured data, sitemap, and robots
 - Keyboard-friendly navigation, visible focus states, semantic landmarks, and
-  accessible form labels
+  descriptive link labels
 - No analytics, advertising trackers, marketing cookies, or unnecessary consent
   banner in the current build
 
@@ -47,11 +47,11 @@
 | --- | --- | --- |
 | Home | `/` | Company brief, ten product categories, and four brands |
 | About | `/about-us` | Vision and mission, scope, why choose us, and board message |
-| Products | `/products` | Product categories with category-specific enquiry links |
+| Products | `/products` | Product category catalogue and availability contact link |
 | Industries | `/our-industries` | Residential, industrial, commercial, and design collaboration |
 | News & CSR | `/news-csr` | Insight and community article index |
 | Article | `/news-csr/[slug]` | Statically generated editorial detail pages |
-| Contact Us | `/contact-us` | Phone, addresses, click-to-load maps, and an email enquiry form |
+| Contact Us | `/contact-us` | Direct phone and email links, addresses, and click-to-load maps |
 | Privacy | `/privacy-policy` | Personal-data handling notice |
 | Terms | `/terms-of-use` | Website usage conditions |
 | Cookies | `/cookie-policy` | Current cookie and browser-storage position |
@@ -121,7 +121,7 @@ app/
 ├── robots.ts                Search crawler policy
 └── sitemap.ts               Canonical route discovery
 components/
-├── home/                    Homepage hero and brand portfolio
+├── home/                    Homepage sections and brand portfolio
 ├── layout/                  Shared header and footer
 ├── pages/                   Inner-page, map, form, and legal-page components
 ├── seo/                     Safe JSON-LD rendering
@@ -142,8 +142,7 @@ reference.
 ## 🔐 Privacy and content model
 
 The website has no database, authentication system, payment flow, analytics
-SDK, or advertising integration. The enquiry form prepares a message in the
-visitor's email application and does not submit personal data to a website API.
+SDK, or advertising integration. Contact options include direct phone and email links.
 Contact-page maps are click-to-load: no Google Maps request is made until the
 visitor explicitly loads a map or follows the external map link.
 

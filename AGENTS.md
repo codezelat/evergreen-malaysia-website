@@ -21,8 +21,8 @@ repository. Keep it concise, current, and aligned with the real application.
   subtle motion, and clear calls to action.
 - Do not invent or silently change legal names, addresses, contact details,
   certifications, statistics, dates, project claims, or published copy.
-- The current enquiry form intentionally opens the visitor's email application.
-  There is no website database or form-processing API.
+- The contact page lists direct phone and email options. There is no enquiry
+  form, website database, or form-processing API.
 - The current build intentionally has no analytics, advertising pixels,
   marketing cookies, local storage, or session storage. Any change to that
   boundary requires updated privacy/cookie content and consent review.

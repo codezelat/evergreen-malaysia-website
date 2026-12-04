@@ -62,13 +62,11 @@ const sections: LegalSection[] = [
   },
   {
     id: "contact-email",
-    title: "Contact form and email",
+    title: "Email links",
     content: (
       <p>
-        Completing the contact form prepares an email in your own email
-        application. It does not place your enquiry in a website cookie or local
-        database. Your email provider may use its own cookies or account
-        technologies under its separate terms.
+        The Contact Us page provides an email link. Your email provider may use
+        its own cookies or account technologies under its separate terms.
       </p>
     ),
   },
@@ -117,7 +115,7 @@ export default function CookiePolicyPage() {
       eyebrow="Legal & Privacy"
       title="Cookie Policy"
       summary="The current website is deliberately simple: no advertising trackers, no analytics cookies, and no unnecessary consent banner."
-      lastUpdated="29 July 2026"
+      lastUpdated="4 December 2026"
       path="/cookie-policy"
       sections={sections}
     />

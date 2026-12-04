@@ -36,8 +36,8 @@ export function AboutSection() {
               src="/images/home/about-evening.webp"
               alt="A warmly lit contemporary living space"
               fill
-              quality={90}
-              sizes="(max-width: 768px) 100vw, 1248px"
+              quality={82}
+              sizes="(min-width: 86rem) 1248px, 90vw"
               className="object-cover"
             />
           </div>

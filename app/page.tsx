@@ -55,9 +55,6 @@ export default function HomePage() {
       <main id="main-content">
         <Hero />
         <AboutSection />
-        <CertificationSection />
-        <ExperienceSection />
-        <EcoSection />
         <section id="solutions" aria-labelledby="solutions-heading" className="bg-white py-20 sm:py-24 lg:py-28">
           <div className="site-container">
             <h2 id="solutions-heading" className="section-title mb-10">
@@ -67,6 +64,9 @@ export default function HomePage() {
           </div>
         </section>
         <BrandSection />
+        <CertificationSection />
+        <ExperienceSection />
+        <EcoSection />
         <NewsSection />
         <ClientCta />
       </main>

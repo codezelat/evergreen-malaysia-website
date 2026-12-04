@@ -41,7 +41,7 @@ const sections: LegalSection[] = [
         <ul className="list-disc space-y-2 pl-5">
           <li>semantic headings, landmarks, lists, and descriptive page titles;</li>
           <li>keyboard-operable navigation and visible focus treatment;</li>
-          <li>labels and validation requirements for enquiry fields;</li>
+          <li>descriptive labels for contact options;</li>
           <li>alternative text for meaningful images;</li>
           <li>responsive layouts that reflow for smaller screens and zoom;</li>
           <li>colour and typography choices designed for readable contrast; and</li>
@@ -105,7 +105,7 @@ export default function AccessibilityPage() {
       eyebrow="Inclusive experience"
       title="Accessibility"
       summary="Our approach to building a clear, keyboard-friendly, responsive website for people with a broad range of access needs."
-      lastUpdated="27 July 2026"
+      lastUpdated="4 December 2026"
       path="/accessibility"
       sections={sections}
     />

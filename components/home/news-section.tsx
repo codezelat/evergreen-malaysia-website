@@ -24,7 +24,7 @@ export function NewsSection() {
       <div className="site-container">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white/60">
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white/75">
               News &amp; CSR
             </p>
             <h2
@@ -65,7 +65,7 @@ export function NewsSection() {
                   </p>
                   <Link
                     href={`/news-csr/${item.slug}`}
-                    aria-label={`Read ${item.title}`}
+                    aria-label={`Read more about ${item.title}`}
                     className="focus-ring mt-7 inline-flex items-center gap-2 self-start text-[0.68rem] font-bold uppercase tracking-[0.08em]"
                   >
                     Read More

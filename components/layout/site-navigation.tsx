@@ -7,8 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { aboutSections, primaryNavigation } from "@/lib/company";
 
 const navigationLink =
-  "focus-ring relative flex min-h-16 items-center text-xl font-semibold text-white aria-[current=page]:text-evergreen-500 md:min-h-11 md:text-[0.69rem] md:tracking-[0.025em] md:text-white/85 md:hover:text-white md:aria-[current=page]:text-white md:after:absolute md:after:inset-x-0 md:after:bottom-1 md:after:h-px md:after:scale-x-0 md:after:bg-evergreen-500 md:after:transition-transform md:hover:after:scale-x-100 md:aria-[current=page]:after:scale-x-100";
-
+  "focus-ring relative flex min-h-16 items-center text-xl font-semibold text-white aria-[current=page]:text-evergreen-500 lg:min-h-11 lg:text-[0.69rem] lg:tracking-[0.025em] lg:text-white/85 lg:hover:text-white lg:aria-[current=page]:text-white lg:after:absolute lg:after:inset-x-0 lg:after:bottom-1 lg:after:h-px lg:after:scale-x-0 lg:after:bg-evergreen-500 lg:after:transition-transform lg:hover:after:scale-x-100 lg:aria-[current=page]:after:scale-x-100";
 
 export function SiteNavigation() {
   const pathname = usePathname();
@@ -52,7 +51,7 @@ export function SiteNavigation() {
   }, [aboutOpen, mobileOpen]);
 
   useEffect(() => {
-    const mobileViewport = window.matchMedia("(max-width: 767px)");
+    const mobileViewport = window.matchMedia("(max-width: 1023px)");
     if (!mobileOpen || !mobileViewport.matches) return;
 
     const originalOverflow = document.body.style.overflow;
@@ -77,36 +76,36 @@ export function SiteNavigation() {
           setMobileOpen(!mobileOpen);
           setAboutOpen(false);
         }}
-        className="focus-ring grid size-11 place-items-center md:hidden"
+        className="focus-ring grid size-11 place-items-center lg:hidden"
       >
         {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       <nav
         id="primary-navigation"
         aria-label="Primary navigation"
-        className={`absolute inset-x-0 top-full h-[calc(100svh-4.65rem)] overflow-y-auto bg-evergreen-950 px-[var(--page-gutter)] pt-4 md:static md:block md:h-auto md:overflow-visible md:bg-transparent md:p-0 ${mobileOpen ? "block" : "hidden"}`}
+        className={`absolute inset-x-0 top-full h-[calc(100svh-4.65rem)] overflow-y-auto bg-evergreen-950 px-[var(--page-gutter)] pt-4 lg:static lg:block lg:h-auto lg:overflow-visible lg:bg-transparent lg:p-0 ${mobileOpen ? "block" : "hidden"}`}
       >
-        <ul className="divide-y divide-white/10 border-y border-white/10 md:flex md:items-center md:gap-6 md:divide-y-0 md:border-0 lg:gap-8">
+        <ul className="divide-y divide-white/10 border-y border-white/10 lg:flex lg:items-center lg:gap-8 lg:divide-y-0 lg:border-0">
           {primaryNavigation.map(({ label, href }) => (
-            <li key={href} className="relative py-1 md:py-0">
+            <li key={href} className="relative py-1 lg:py-0">
               {href === "/contact-us" ? (
                 <Link
                   href={href}
                   prefetch={false}
                   onClick={closeMenus}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="focus-ring flex min-h-16 items-center text-xl font-semibold text-evergreen-500 md:inline-flex md:min-h-9 md:bg-evergreen-800 md:px-4 md:text-[0.67rem] md:font-bold md:tracking-[0.06em] md:text-white md:uppercase md:transition-colors md:hover:bg-evergreen-900"
+                  className="focus-ring flex min-h-16 items-center text-xl font-semibold text-evergreen-500 lg:inline-flex lg:min-h-9 lg:bg-evergreen-800 lg:px-4 lg:text-[0.67rem] lg:font-bold lg:tracking-[0.06em] lg:text-white lg:uppercase lg:transition-colors lg:hover:bg-evergreen-900"
                 >
                   {label}
                 </Link>
               ) : (
-                <div className="flex items-center justify-between md:justify-start">
+                <div className="flex items-center justify-between lg:justify-start">
                   <Link
                     href={href}
                     prefetch={false}
                     onClick={closeMenus}
                     aria-current={pathname === href ? "page" : undefined}
-                    className={`${navigationLink} ${href === "/about-us" ? "md:pr-0" : ""}`}
+                    className={navigationLink}
                   >
                     {label}
                   </Link>
@@ -118,7 +117,7 @@ export function SiteNavigation() {
                       aria-controls="about-submenu"
                       aria-expanded={aboutOpen}
                       onClick={() => setAboutOpen(!aboutOpen)}
-                      className="focus-ring grid size-11 place-items-center md:w-8"
+                      className="focus-ring grid size-11 place-items-center lg:w-8"
                     >
                       <ChevronDown aria-hidden="true" className={`size-4 transition-transform ${aboutOpen ? "rotate-180" : ""}`} />
                     </button>
@@ -129,7 +128,7 @@ export function SiteNavigation() {
                 <ul
                   id="about-submenu"
                   hidden={!aboutOpen}
-                  className="mb-2 border-l border-white/20 pl-3 md:absolute md:top-full md:left-0 md:min-w-72 md:border md:bg-evergreen-950 md:p-2 md:shadow-lg"
+                  className="mb-2 border-l border-white/20 pl-3 lg:absolute lg:top-full lg:left-0 lg:min-w-72 lg:border lg:bg-evergreen-950 lg:p-2 lg:shadow-lg"
                 >
                   {aboutSections.map(({ id, title }) => (
                     <li key={id}>

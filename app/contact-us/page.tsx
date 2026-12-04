@@ -1,26 +1,24 @@
 import { Building2, Mail, MapPin, Phone, Warehouse } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { InnerPageHero } from "@/components/pages/inner-page-hero";
+import { ResponsiveHeroImage } from "@/components/pages/responsive-hero-image";
 import { InteractiveMap } from "@/components/pages/interactive-map";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { companyAddress, companyEmail, contactPhones, operationalAddress, warehouseAddress } from "@/lib/company";
+import { companyAddress, companyEmail, contactHeroImage, contactPhones, operationalAddress, warehouseAddress } from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
 const title = "Contact Us";
 const path = "/contact-us";
-const photo = "/images/pages/contact-consultation.webp";
-const photoAlt = "A person on the phone next to a table lamp";
 
 export const metadata = createPageMetadata({
   title,
   description:
     "Contact Evergreen for export and sourcing enquiries. Find the Hong Kong address and warehouse, Sri Lanka operations, and direct contact numbers.",
   path,
-  image: photo,
-  imageAlt: photoAlt,
-  imageWidth: 2048,
-  imageHeight: 1368,
+  image: contactHeroImage.src,
+  imageAlt: contactHeroImage.alt,
+  imageWidth: contactHeroImage.width,
+  imageHeight: contactHeroImage.height,
 });
 
 const addresses = [
@@ -34,7 +32,7 @@ const maps = [
   { title: "Sri Lanka operations", query: operationalAddress.mapQuery },
 ] as const;
 
-const contactLink = "focus-ring group flex min-h-12 items-center gap-3 border border-evergreen-900/15 bg-white px-4 py-2.5 text-sm font-semibold text-evergreen-800 transition-colors hover:border-evergreen-800/60 hover:bg-mist";
+const contactLink = "focus-ring flex min-h-12 items-center gap-3 border border-evergreen-900/15 bg-white px-4 py-2.5 text-sm font-semibold text-evergreen-800 transition-colors hover:border-evergreen-800/60 hover:bg-mist";
 
 export default function ContactPage() {
   return (
@@ -42,7 +40,20 @@ export default function ContactPage() {
       <BreadcrumbJsonLd current={title} path={path} />
       <SiteHeader />
       <main id="main-content">
-        <InnerPageHero eyebrow="Evergreen Malaysia Limited" title={title} image={photo} imageAlt={photoAlt} />
+        <section aria-labelledby="contact-heading" className="relative min-h-[24rem] overflow-hidden bg-evergreen-950 text-white sm:min-h-[31rem]">
+          <ResponsiveHeroImage
+            src={contactHeroImage.src}
+            mobileSrc={contactHeroImage.mobileSrc}
+            alt={contactHeroImage.alt}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-evergreen-950/56" />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-evergreen-950/55 via-transparent to-evergreen-950/25" />
+          <div className="site-container relative flex min-h-[24rem] items-center justify-center pb-16 pt-28 text-center sm:min-h-[31rem]">
+            <h1 id="contact-heading" className="text-[clamp(2rem,5.2vw,4.65rem)] font-bold leading-[1.02] tracking-[-0.055em]">
+              {title}
+            </h1>
+          </div>
+        </section>
         <div className="site-container grid items-start gap-10 py-14 sm:py-20 lg:grid-cols-[0.72fr_1fr] lg:gap-20">
           <section aria-labelledby="contact-options">
             <h2 id="contact-options" className="section-title">Contact options</h2>

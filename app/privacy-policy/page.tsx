@@ -67,12 +67,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          The website’s contact form does not store your message in a website
-          database. It prepares an email in your own email application. Your
-          information reaches Evergreen only if you choose to send that email.
-        </p>
-        <p>
-          We may also receive information when you email, telephone, meet, or
+          We receive information when you email, telephone, meet, or
           otherwise communicate with us, or when another project participant
           provides your business contact details for a relevant purpose.
         </p>
@@ -219,7 +214,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal & Privacy"
       title="Privacy Policy"
       summary="A clear explanation of what information this website handles, why it may be used, and the choices available to you."
-      lastUpdated="29 July 2026"
+      lastUpdated="4 December 2026"
       path="/privacy-policy"
       sections={sections}
     />

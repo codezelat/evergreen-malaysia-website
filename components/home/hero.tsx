@@ -1,9 +1,9 @@
 import { ArrowUpRight, Box, BriefcaseBusiness, Clock3, Users } from "lucide-react";
-import Image from "next/image";
+import { ResponsiveHeroImage } from "@/components/pages/responsive-hero-image";
 import { heroImage } from "@/lib/company";
 
 const stats = [
-  { value: "25+", label: "Years", icon: Clock3 },
+  { value: "25+", label: "Years in manufacturing", icon: Clock3 },
   { value: "600+", label: "Products", icon: Box },
   { value: "1,000+", label: "Projects", icon: BriefcaseBusiness },
   { value: "5,500+", label: "Clients", icon: Users },
@@ -16,16 +16,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative min-h-svh overflow-hidden bg-evergreen-950 text-white"
     >
-      <Image
-        src={heroImage.src}
-        alt={heroImage.alt}
-        fill
-        loading="eager"
-        fetchPriority="high"
-        quality={82}
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+      <ResponsiveHeroImage src={heroImage.src} mobileSrc={heroImage.mobileSrc} alt={heroImage.alt} />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,13,9,.86)_0%,rgba(6,13,9,.54)_43%,rgba(6,13,9,.08)_78%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,12,8,.64)_0%,transparent_45%)]" />
 
@@ -33,13 +24,12 @@ export function Hero() {
         <div className="max-w-[38rem]">
           <h1
             id="hero-heading"
-            className="max-w-[10ch] text-[clamp(2.75rem,7vw,5.35rem)] font-bold leading-[0.94] tracking-[-0.058em]"
+            className="max-w-[15ch] text-[clamp(2.55rem,6.6vw,4.85rem)] font-bold text-balance leading-[0.94] tracking-[-0.058em]"
           >
-            Illuminate Your World With Us
+            Delivering quality products worldwide
           </h1>
           <p className="mt-6 max-w-[34rem] text-sm font-medium leading-7 text-white/78 sm:text-base">
-            Transform your space with innovative indoor, outdoor, and decorative
-            lighting services.
+            Your trade liaison in China and Hong Kong.
           </p>
           <a
             href="#solutions"
