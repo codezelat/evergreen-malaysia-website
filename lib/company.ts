@@ -1,6 +1,7 @@
 export const siteOrigin = "https://evergreenmalaysia.com";
 export const companyName = "Evergreen Malaysia";
-export const companyEmail = "evergreenlk@gmail.com";
+export const companyLegalName = "Evergreen Malaysia Limited";
+export const contactEmails = ["807080654@qq.com", "janith@evergreen.lk"] as const;
 
 export const companyBrief =
   "We specialize in exporting and acting as a liaison in China & Hong Kong for all your trading needs.";
@@ -59,15 +60,16 @@ export const primaryNavigation = [
 
 export const contactPhones = [
   { label: "+94777 270 222", number: "+94777270222" },
-  { label: "+8615 019 519 413", number: "+8615019519413" },
+  { label: "+86 150 1951 9413", number: "+8615019519413" },
 ] as const;
 
+const hongKongStreetAddress = "Unit 04-05, 16th Floor, The Broadway, 54-62 Lockhart Road";
 const hongKongAddress = {
-  display: "UNIT 04-05 16TH FLOOR THE BROADWAY NO 54-62 LOCKHART RD WANCHAI HONGKONG",
+  display: `${hongKongStreetAddress}, Wan Chai, Hong Kong`,
   mapQuery: "The Broadway, 54-62 Lockhart Road, Wan Chai, Hong Kong",
   schema: {
     "@type": "PostalAddress",
-    streetAddress: "UNIT 04-05 16TH FLOOR THE BROADWAY NO 54-62 LOCKHART RD",
+    streetAddress: hongKongStreetAddress,
     addressLocality: "Wan Chai",
     addressCountry: "HK",
   },

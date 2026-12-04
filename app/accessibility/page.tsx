@@ -1,4 +1,4 @@
-import { LegalPage, type LegalSection } from "@/components/pages/legal-page";
+import { ContactEmailLinks, LegalPage, type LegalSection } from "@/components/pages/legal-page";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -76,7 +76,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           If you encounter a barrier, email{" "}
-          <a href="mailto:evergreenlk@gmail.com">evergreenlk@gmail.com</a> and
+          <ContactEmailLinks /> and
           include the page address, what you were trying to do, and the browser
           or assistive technology involved where possible.
         </p>

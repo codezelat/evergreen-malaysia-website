@@ -2,7 +2,7 @@ import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { companyEmail, companyName, contactPhones, primaryNavigation } from "@/lib/company";
+import { companyLegalName, companyName, contactEmails, contactPhones, primaryNavigation } from "@/lib/company";
 
 const footerNavigation = [
   ...primaryNavigation,
@@ -24,7 +24,7 @@ export function SiteFooter() {
         <div className="max-w-md">
           <Image
             src="/images/home/evergreen-malaysia-logo.png"
-            alt="Evergreen Malaysia Limited"
+            alt={companyLegalName}
             width={989}
             height={252}
             quality={82}
@@ -87,15 +87,17 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={`mailto:${companyEmail}`}
-                className="focus-ring flex items-center gap-3 transition-colors hover:text-white"
-              >
-                <Mail aria-hidden="true" className="size-4 shrink-0" />
-                {companyEmail}
-              </a>
-            </li>
+            {contactEmails.map((email) => (
+              <li key={email}>
+                <a
+                  href={`mailto:${email}`}
+                  className="focus-ring flex items-center gap-3 transition-colors hover:text-white"
+                >
+                  <Mail aria-hidden="true" className="size-4 shrink-0" />
+                  {email}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -1,9 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { contactEmails } from "@/lib/company";
+
+export function ContactEmailLinks() {
+  return contactEmails.map((email, index) => (
+    <Fragment key={email}>
+      {index > 0 && " or "}
+      <a href={`mailto:${email}`} className="focus-ring">{email}</a>
+    </Fragment>
+  ));
+}
 
 export type LegalSection = {
   id: string;

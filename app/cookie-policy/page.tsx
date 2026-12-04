@@ -1,4 +1,4 @@
-import { LegalPage, type LegalSection } from "@/components/pages/legal-page";
+import { ContactEmailLinks, LegalPage, type LegalSection } from "@/components/pages/legal-page";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -102,7 +102,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Questions about this policy may be sent to{" "}
-          <a href="mailto:evergreenlk@gmail.com">evergreenlk@gmail.com</a>.
+          <ContactEmailLinks />.
         </p>
       </>
     ),

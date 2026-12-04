@@ -4,7 +4,10 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ResponsiveHeroImage } from "@/components/pages/responsive-hero-image";
 import { InteractiveMap } from "@/components/pages/interactive-map";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { companyAddress, companyEmail, contactHeroImage, contactPhones, operationalAddress, warehouseAddress } from "@/lib/company";
+import {
+  companyAddress, companyLegalName, contactEmails, contactHeroImage, contactPhones,
+  operationalAddress, warehouseAddress,
+} from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
 const title = "Contact Us";
@@ -66,18 +69,21 @@ export default function ContactPage() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={`mailto:${companyEmail}`} className={contactLink}>
-                  <Mail aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.65} />
-                  {companyEmail}
-                </a>
-              </li>
+              {contactEmails.map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className={contactLink}>
+                    <Mail aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.65} />
+                    {email}
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
 
           <section aria-labelledby="addresses-heading">
             <h2 id="addresses-heading" className="section-title">Addresses</h2>
-            <dl className="mt-6 divide-y divide-evergreen-900/15 border-y border-evergreen-900/15">
+            <p className="mt-5 text-sm font-semibold text-evergreen-950">{companyLegalName}</p>
+            <dl className="mt-4 divide-y divide-evergreen-900/15 border-y border-evergreen-900/15">
               {addresses.map(({ label, address, icon: Icon }) => (
                 <div key={label} className="px-1 py-4">
                   <dt className="flex items-center gap-3 text-sm font-semibold text-evergreen-950">

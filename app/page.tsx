@@ -11,8 +11,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ProductGrid } from "@/components/pages/product-grid";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
-  companyAddress, companyDescription, companyEmail, companyName, contactPhones,
-  operationalAddress, siteOrigin,
+  companyAddress, companyDescription, companyLegalName, companyName,
+  contactEmails, contactPhones, operationalAddress, siteOrigin,
 } from "@/lib/company";
 
 const websiteJsonLd = {
@@ -31,6 +31,7 @@ const websiteJsonLd = {
       "@type": "Organization",
       "@id": `${siteOrigin}/#organization`,
       name: companyName,
+      legalName: companyLegalName,
       url: `${siteOrigin}/`,
       logo: {
         "@type": "ImageObject",
@@ -38,7 +39,7 @@ const websiteJsonLd = {
         width: 989,
         height: 252,
       },
-      email: companyEmail,
+      email: contactEmails,
       telephone: contactPhones.map(({ number }) => number),
       address: [companyAddress.schema, operationalAddress.schema],
       areaServed: "Worldwide",
