@@ -88,7 +88,6 @@ export const operationalAddress = {
 } as const;
 
 export const companyAddress = hongKongAddress;
-export const warehouseAddress = hongKongAddress;
 
 export const heroImage = {
   src: "/images/home/evergreen-interior-hero.webp",

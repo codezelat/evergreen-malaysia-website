@@ -1,4 +1,4 @@
-import { Building2, Mail, MapPin, Phone, Warehouse } from "lucide-react";
+import { Building2, Mail, Phone } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ResponsiveHeroImage } from "@/components/pages/responsive-hero-image";
@@ -6,7 +6,7 @@ import { InteractiveMap } from "@/components/pages/interactive-map";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import {
   companyAddress, companyLegalName, contactEmails, contactHeroImage, contactPhones,
-  operationalAddress, warehouseAddress,
+  operationalAddress,
 } from "@/lib/company";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -16,7 +16,7 @@ const path = "/contact-us";
 export const metadata = createPageMetadata({
   title,
   description:
-    "Contact Evergreen for export and sourcing enquiries. Find the Hong Kong address and warehouse, Sri Lanka operations, and direct contact numbers.",
+    "Contact Evergreen for export and sourcing enquiries. Find the Hong Kong address, directions to the Sri Lanka branch, and direct phone and email details.",
   path,
   image: contactHeroImage.src,
   imageAlt: contactHeroImage.alt,
@@ -24,15 +24,9 @@ export const metadata = createPageMetadata({
   imageHeight: contactHeroImage.height,
 });
 
-const addresses = [
-  { label: "Address", address: companyAddress, icon: Building2 },
-  { label: "Operational Address", address: operationalAddress, icon: MapPin },
-  { label: "Warehouse Address", address: warehouseAddress, icon: Warehouse },
-] as const;
-
 const maps = [
-  { title: "Hong Kong address and warehouse", query: companyAddress.mapQuery },
-  { title: "Sri Lanka operations", query: operationalAddress.mapQuery },
+  { title: "Hong Kong Address", query: companyAddress.mapQuery },
+  { title: "Sri Lanka Branch Address", query: operationalAddress.mapQuery },
 ] as const;
 
 const contactLink = "focus-ring flex min-h-12 items-center gap-3 border border-evergreen-900/15 bg-white px-4 py-2.5 text-sm font-semibold text-evergreen-800 transition-colors hover:border-evergreen-800/60 hover:bg-mist";
@@ -80,20 +74,15 @@ export default function ContactPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="addresses-heading">
-            <h2 id="addresses-heading" className="section-title">Addresses</h2>
-            <p className="mt-5 text-sm font-semibold text-evergreen-950">{companyLegalName}</p>
-            <dl className="mt-4 divide-y divide-evergreen-900/15 border-y border-evergreen-900/15">
-              {addresses.map(({ label, address, icon: Icon }) => (
-                <div key={label} className="px-1 py-4">
-                  <dt className="flex items-center gap-3 text-sm font-semibold text-evergreen-950">
-                    <Icon aria-hidden="true" className="size-5 shrink-0 text-evergreen-800" strokeWidth={1.65} />
-                    {label}
-                  </dt>
-                  <dd className="mt-1.5 pl-8 text-sm leading-6 text-[var(--muted)]">{address.display}</dd>
-                </div>
-              ))}
-            </dl>
+          <section aria-labelledby="address-heading">
+            <h2 id="address-heading" className="section-title">Address</h2>
+            <address className="mt-6 flex items-start gap-3 border-y border-evergreen-900/15 px-1 py-4 text-sm not-italic">
+              <Building2 aria-hidden="true" className="size-5 shrink-0 text-evergreen-800" strokeWidth={1.65} />
+              <div>
+                <p className="font-semibold text-evergreen-950">{companyLegalName}</p>
+                <p className="mt-1.5 leading-6 text-[var(--muted)]">{companyAddress.display}</p>
+              </div>
+            </address>
           </section>
         </div>
 
